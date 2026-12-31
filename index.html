@@ -110,9 +110,9 @@ h2{font:450 clamp(39px,3.58vw,56px)/1.06 var(--serif);letter-spacing:-.046em;mar
 .paper .external{margin-left:auto}
 h3{font:470 clamp(25px,2.1vw,32px)/1.19 var(--serif);margin:24px 0 21px;letter-spacing:-.027em}
 .book-art{display:flex;justify-content:center}
-#pages,#mountains{width:100%;height:auto;stroke:var(--accent);stroke-width:1.08}
+#pages,#horizonte{width:100%;height:auto;stroke:var(--accent);stroke-width:1.08}
 #pages{max-width:480px}
-#mountains{max-width:550px;justify-self:center}
+
 .problem-intro{align-self:start}
 .notebook{min-width:0}
 .journal>summary small{color:var(--accent);font-weight:600}
@@ -336,7 +336,7 @@ footer .contacts{justify-content:center}
   .livro{grid-template-columns:88px minmax(0,1fr);column-gap:16px}
   .intro:has(.retrato) .retrato{width:100px}
 }
-@media print{header,figure,.actions,.acoes,.skip,#infinito,#mountains{display:none!important}}
+@media print{header,figure,.actions,.acoes,.skip,#infinito,#horizonte,.ceu{display:none!important}}
 
 /*
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
@@ -640,9 +640,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .circle:hover,.primary:hover{transform:translateY(-2px)}
 }
 
-#interesses .paisagem{display:grid;align-content:center;justify-items:center;gap:clamp(18px,2vw,28px)}
-#interesses .paisagem p{margin:0;max-width:23em;padding-inline:.3em;font:italic 440 clamp(1.45rem,2.08vw,1.94rem)/1.22 var(--serif);letter-spacing:-.018em;color:var(--accent);text-align:center;text-wrap:balance}
-@media(max-width:740px){#interesses .paisagem{gap:19px}#interesses .paisagem p{font-size:clamp(1.32rem,5.2vw,1.65rem)}}
 .intro .contacts{flex-direction:column;align-items:flex-start}
 @media(min-width:1021px) and (max-width:1170px){footer .contacts{flex-direction:column;align-items:flex-start}}
 .trajetoria-militar{margin-top:30px;border-top:1px solid color-mix(in srgb,var(--accent) 26%,transparent);padding-top:23px}
@@ -670,7 +667,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .read-542 .link:hover{text-decoration:underline;text-underline-offset:.22em}
 @media(max-width:450px){.equation.double-integral{font-size:clamp(.95rem,4.55vw,1.2rem)}}
 
-#docencia .split{border-top:1px solid color-mix(in srgb,var(--accent) 24%,transparent)}
 #docencia .paper h3{margin-top:0}
 #docencia strong{color:var(--accent)}
 #docencia .links a{overflow-wrap:anywhere}
@@ -679,6 +675,101 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .prefs,#theme{gap:14px}
 }
 @media(max-width:1000px){#nav.open{max-height:calc(100dvh - var(--bar));overflow-y:auto}}
+
+/* ---------- Acabamento: fichas, céu do blog, horizonte e movimento ---------- */
+header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+.hero{overflow:clip}
+.hero:after{content:"";position:absolute;pointer-events:none;z-index:-1;right:-4%;top:-8%;width:64%;height:112%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 12%,transparent),color-mix(in srgb,var(--accent) 5%,transparent) 55%,transparent)}
+@media screen and (max-width:740px){.hero:after{right:-10%;top:auto;bottom:0;width:120%;height:52%}}
+.hero{isolation:isolate}
+
+/* Problemas em fichas */
+.problemas-topo .notebook{border:0}
+.problemas-topo .problem{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:0 22px;box-shadow:0 16px 36px -28px #142d2966}
+.problemas-topo .problem+.problem{margin-top:16px}
+.problemas-topo .problem[open]{padding-bottom:22px}
+.problemas-topo .problem>summary small{font-size:12.5px;line-height:1.5;padding:3px 10px;border-radius:99px;background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);white-space:nowrap;flex-shrink:0}
+.problemas-topo .problem>summary{color:var(--text)}
+.problemas-topo .equation{background:var(--tint);border-radius:11px;padding:15px 14px 17px;margin:11px 0 13px;container-type:inline-size}
+.problemas-topo .equation math{font-size:clamp(.8rem,6.3cqi,1.3rem)}
+.problemas-topo .equation.nested math{font-size:clamp(.7rem,5.2cqi,1.3rem)}
+.junto{white-space:nowrap}
+.problemas-topo .read-542{align-items:center;gap:8px 18px}
+.problemas-topo .read-542 .read-solution{margin:12px 0 4px}
+.problemas-topo .statement p.enviada{background:none;border:0;padding:0;margin:0;font-size:14.5px;line-height:1.4;color:var(--muted)}
+@media screen and (min-width:741px){
+  .split.problemas-topo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:clamp(20px,2.3vw,34px) clamp(24px,3vw,46px)}
+  .problemas-topo .notebook{display:contents}
+  .problemas-topo .problem-intro{align-self:center;padding:0 clamp(0px,1.6vw,26px) 10px 0}
+  .problemas-topo .problem+.problem{margin-top:0}
+  .problemas-topo .problem,.problemas-topo .problem[open]{padding:clamp(22px,2vw,30px) clamp(22px,2.2vw,34px) 98px}
+  .problemas-topo .problem>summary{flex-direction:column;align-items:flex-start;gap:12px;padding:0 0 10px;pointer-events:none}
+  .problemas-topo .problem>summary small{align-self:flex-start}
+  .problemas-topo .problem>summary:after{content:none}
+  .problemas-topo .double-integral{padding-block:34px 38px}
+  .problemas-topo .double-integral math{font-size:clamp(.95rem,6.1cqi,1.55rem)}
+  .problemas-topo .statement>.read-solution,.problemas-topo .read-542{position:absolute;left:clamp(22px,2.2vw,34px);bottom:26px;margin:0}
+  .problemas-topo .read-542{right:clamp(22px,2.2vw,34px);flex-wrap:nowrap}
+  .problemas-topo .read-542 .link{margin:0}
+  .problemas-topo .read-542 .btn{flex-shrink:0}
+  .problemas-topo .read-542 .read-solution{margin:0}
+}
+
+/* Livros sobre o tom suave */
+@media screen and (min-width:741px){#livros .capa:before{background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--accent) 15%,var(--bg)))}}
+
+/* Viagens pelo infinito: uma faixa de noite */
+.noite,:root[data-theme=dark] .noite{
+  --bg:#0c1f1d; --paper:#122a27; --text:#f6f6ee; --body:#c9dad6; --accent:#8fe3d4; --tint:#12302c; --rule:#2b4a46; --button:#8edbcc; --on:#0f2421; --hover:#1d3b37; --muted:#a3c0ba;
+  color:var(--text);border-bottom:0;overflow:hidden;background:radial-gradient(ellipse 56% 100% at 25% 50%,#1e514a 0,#143a35 34%,#0c1f1d 76%)
+}
+.ceu{position:absolute;inset:0;width:100%;height:100%;fill:#eafff9;stroke:none;-webkit-mask-image:var(--clareira);mask-image:var(--clareira);--clareira:radial-gradient(ellipse 27% 44% at 71% 50%,transparent 82%,#000)}
+@media(max-width:740px){.ceu{--clareira:linear-gradient(transparent 53%,#000 60%)}.noite,:root[data-theme=dark] .noite{background:radial-gradient(ellipse 96% 40% at 50% 73%,#1e514a 0,#143a35 40%,#0c1f1d 100%)}}
+.viajante{fill:#fffbe9;stroke:none;filter:drop-shadow(0 0 5px #fff2b8)}
+@keyframes pisca{50%{opacity:.08}}
+@media screen and (prefers-reduced-motion:no-preference){.pisca{animation:pisca 5s ease-in-out infinite}}
+
+/* Interesses em quatro temas */
+#interesses{border-bottom:0;overflow:clip}
+.interesses{padding:clamp(64px,5.8vw,92px) 0 0;display:grid;grid-template-columns:minmax(0,31%) minmax(0,62%);justify-content:space-between;align-items:start}
+.temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px clamp(28px,3.4vw,54px);padding-top:6px}
+.tema>svg{width:27px;height:27px;stroke:var(--accent);stroke-width:1.35}
+.tema h3{margin:11px 0 8px;font-size:clamp(22px,1.8vw,26px)}
+.tema p{font-size:16px;line-height:1.63;text-wrap:pretty}
+#interesses .tema p+p{margin-top:0}
+.horizonte{margin-top:clamp(18px,1.6vw,30px)}
+.lema{margin-top:20px!important;max-width:15em;font:italic 440 clamp(1.4rem,1.95vw,1.8rem)/1.28 var(--serif);letter-spacing:-.018em;color:var(--accent);text-wrap:balance}
+#horizonte{display:block;width:100%;height:clamp(300px,30vw,560px);stroke:var(--accent);max-width:none}
+.halo,.astro{stroke:none;fill:var(--accent)}
+.halo{opacity:.05}
+.astro{opacity:.17}
+.janela{fill:#e9b54a;stroke:var(--accent);stroke-width:1}
+.so-noite{display:none;fill:var(--text);stroke:none;opacity:.5}
+[data-theme=dark] .so-noite{display:block}
+[data-theme=dark] .astro{fill:#f1f4df;opacity:.88}
+[data-theme=dark] .halo{fill:#f1f4df;opacity:.09}
+[data-theme=dark] .janela{fill:#ffcf66;stroke:none;filter:drop-shadow(0 0 5px #ffc65299)}
+@media(max-width:940px){
+  .interesses{grid-template-columns:100%;row-gap:26px}
+}
+@media(max-width:740px){
+  .interesses{padding-top:50px}
+  .tema h3{font-size:23px}
+}
+@media(max-width:560px){.temas{grid-template-columns:100%;gap:28px}}
+
+/* Movimento discreto: as peças surgem ao rolar e respondem ao cursor */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .problemas-topo .problem,.paper{transition:translate .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .problemas-topo .problem:hover,.paper:hover{translate:0 -4px;border-color:color-mix(in srgb,var(--accent) 42%,var(--rule));box-shadow:0 26px 44px -30px #142d2980}
+}
+@supports (animation-timeline:view()){
+  @media screen and (prefers-reduced-motion:no-preference){
+    @keyframes surge{from{opacity:0;transform:translateY(30px)}}
+    main h2,.paper,.problemas-topo .problem,.livro,.ano,.registro li,.tema,.breve li,.lema{animation:surge linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  }
+}
+@media print{.noite{background:none;color:#121212}.problemas-topo .problem{box-shadow:none;break-inside:avoid}}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -820,11 +911,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <summary><small>A-158</small><span data-en="The sign of a determinant">O sinal de um determinante</span></summary>
             <div class="statement">
               <p class="byline"><span data-en="Proposed by Robert Sebastian Geanta">Proposto por Robert Sebastian Geanta</span><br><i lang="en">Arhimede Mathematical Journal</i>, <span data-en="vol. 13 (2026), no. 2">vol. 13 (2026), nº 2</span></p>
-              <p class="bio" lang="pt-BR">Seja <i>A</i> uma matriz real de ordem <i>n</i> ≥ 2 que satisfaz</p>
-              <p class="bio" lang="en" hidden>Let <i>A</i> be a real <i>n</i> × <i>n</i> matrix, <i>n</i> ≥ 2, satisfying</p>
+              <p class="bio" lang="pt-BR">Seja <i>A</i> uma matriz real de ordem <span class="junto"><i>n</i> ≥ 2</span> que satisfaz</p>
+              <p class="bio" lang="en" hidden>Let <i>A</i> be a real <i>n</i> × <i>n</i> matrix, <span class="junto"><i>n</i> ≥ 2</span>, satisfying</p>
               <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>A</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>A</mi><mo>+</mo><mn>2</mn><msub><mi>I</mi><mi>n</mi></msub><mo>=</mo><msub><mi>O</mi><mi>n</mi></msub><mo>.</mo></math></div>
-              <p class="bio" lang="pt-BR">Para quais valores de <i>n</i> temos det <i>A</i> &gt; 0?</p>
-              <p class="bio" lang="en" hidden>For which <i>n</i> is det <i>A</i> &gt; 0?</p>
+              <p class="bio" lang="pt-BR">Para quais valores de <i>n</i> temos <span class="junto">det <i>A</i> &gt; 0?</span></p>
+              <p class="bio" lang="en" hidden>For which <i>n</i> is <span class="junto">det <i>A</i> &gt; 0?</span></p>
               <a class="btn primary read-solution" href="solucao-a158.html" aria-label="Ler minha solução do problema A-158" data-label="Read my solution to Problem A-158"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="Read my solution">Ler minha solução</span></a>
             </div>
           </details>
@@ -848,8 +939,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mn>6</mn><msup><mrow><mo>(</mo><msup><mn>3</mn><msup><mn>3</mn><mi>n</mi></msup></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="0.45em"/><mi>n</mi><mo>≥</mo><mn>1</mn><mo>.</mo></math></div>
               <p data-en="Evaluate the limit.">Calcule o limite.</p>
               <div class="equation nested"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mroot><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mroot><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mroot><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><mroot><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></math></div>
-              <p class="enviada" data-en="I have submitted my solution to the journal.">Enviei minha solução à revista.</p>
-              <a class="btn primary read-solution" href="solucao-12618.html"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="Read my solution">Ler minha solução</span></a>
+              <div class="read-542">
+                <a class="btn primary read-solution" href="solucao-12618.html"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="Read my solution">Ler minha solução</span></a>
+                <p class="enviada" data-en="I have submitted my solution to the journal.">Enviei minha solução à revista.</p>
+              </div>
             </div>
           </details>
         </div>
@@ -937,7 +1030,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </ol>
       </div>
     </section>
-    <section id="docencia" class="tint" aria-labelledby="titulo-docencia">
+    <section id="docencia" aria-labelledby="titulo-docencia">
       <div class="wrap split">
         <div>
           <div class="eyebrow line" data-en="Teaching">Docência</div>
@@ -952,7 +1045,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
     </section>
-    <section id="livros">
+    <section id="livros" class="tint">
       <div class="wrap livros">
         <div class="livros-topo">
           <div class="eyebrow line" data-en="Books">Livros</div>
@@ -994,7 +1087,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
     </section>
-    <section id="blog" class="tint">
+    <section id="blog" class="noite">
+      <svg class="ceu" aria-hidden="true"></svg>
       <div class="wrap split">
         <svg id="infinito" viewBox="0 0 480 332" aria-hidden="true"></svg>
         <div>
@@ -1010,22 +1104,40 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </section>
     <section id="interesses">
-      <div class="wrap split">
-        <div>
+      <div class="wrap interesses">
+        <div class="interesses-topo">
           <div class="eyebrow line" data-en="Interests">Interesses</div>
           <h2 data-en="Beyond geometry">Além da geometria</h2>
-          <p data-en="I invest in technology companies and have a very high tolerance for risk. I’m fascinated by how an idea sketched on a chalkboard can, years later, fit in the palm of my hand. I also plan to invest in agriculture.">No mercado financeiro, sou um investidor de perfil muito arrojado, com foco em empresas de tecnologia. Fascina-me o caminho de uma ideia que nasce num quadro de giz e, anos depois, cabe na palma da mão. Também vou investir na agricultura.</p>
-          <p class="bio" lang="pt-BR">Tenho especial interesse em <strong>finanças quantitativas</strong> e nos <strong>métodos matemáticos da física</strong>. Também me atraem a inteligência artificial e o biohacking.</p>
-          <p class="bio" lang="en" hidden>I’m particularly interested in <strong>quantitative finance</strong> and <strong>mathematical methods in physics</strong>. I’m also drawn to artificial intelligence and biohacking.</p>
-          <p class="bio" lang="pt-BR">Levo uma vida frugal em busca da independência financeira e da aposentadoria antecipada, os dois objetivos do movimento FIRE (<i lang="en">Financial Independence, Retire Early</i>). O que mais me atrai nesse caminho é a liberdade de escolher a que dedicar meu tempo.</p>
-          <p class="bio" lang="pt-BR">Corro todos os dias, pratico calistenia e sou adepto de uma dieta de restrição calórica (CR, do inglês <i lang="en">caloric restriction</i>). Em 2026, disputei a Copa do Mundo de Longevidade. Prefiro morar na zona rural. Gosto de passar tempo em contato com a natureza e de ler sobre filosofia e ciências.</p>
-          <p class="bio" lang="en" hidden>I live frugally in pursuit of financial independence and early retirement, the twin aims of the FIRE movement (<i>Financial Independence, Retire Early</i>). What draws me most to this path is the freedom to choose how I spend my time.</p>
-          <p class="bio" lang="en" hidden>I run every day, practice calisthenics and follow a calorie-restricted diet (CR). In 2026, I competed in the Longevity World Cup. I prefer living in the countryside. I enjoy spending time in nature and reading about philosophy and science.</p>
+          <p class="lema" data-en="My idea of minimalism is to have few possessions and many questions.">Minha ideia de minimalismo é ter poucas coisas e muitas perguntas.</p>
         </div>
-        <div class="paisagem">
-          <svg id="mountains" viewBox="0 0 500 208" aria-hidden="true"></svg>
-          <p data-en="My idea of minimalism is to have few possessions and many questions.">Minha ideia de minimalismo é ter poucas coisas e muitas perguntas.</p>
+        <div class="temas">
+          <div class="tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5 9 11l4 4 8-9M15.5 6H21v5.5"/></svg>
+            <h3 data-en="Investing">Investimentos</h3>
+            <p data-en="I invest in technology companies and have a very high tolerance for risk. I’m fascinated by how an idea sketched on a chalkboard can, years later, fit in the palm of my hand. I also plan to invest in agriculture.">No mercado financeiro, sou um investidor de perfil muito arrojado, com foco em empresas de tecnologia. Fascina-me o caminho de uma ideia que nasce num quadro de giz e, anos depois, cabe na palma da mão. Também vou investir na agricultura.</p>
+          </div>
+          <div class="tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+            <h3 data-en="Science">Ciência</h3>
+            <p class="bio" lang="pt-BR">Tenho especial interesse em <strong>finanças quantitativas</strong> e nos <strong>métodos matemáticos da física</strong>. Também me atraem a inteligência artificial e o biohacking.</p>
+            <p class="bio" lang="en" hidden>I’m particularly interested in <strong>quantitative finance</strong> and <strong>mathematical methods in physics</strong>. I’m also drawn to artificial intelligence and biohacking.</p>
+          </div>
+          <div class="tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C4 10 10 4 20 4c1 10-5 16-13 15M5 20c2-5 5-8 9-10"/></svg>
+            <h3 data-en="Frugal living">Vida frugal</h3>
+            <p class="bio" lang="pt-BR">Levo uma vida frugal em busca da independência financeira e da aposentadoria antecipada, os dois objetivos do movimento FIRE (<i lang="en">Financial Independence, Retire Early</i>). O que mais me atrai nesse caminho é a liberdade de escolher a que dedicar meu tempo.</p>
+            <p class="bio" lang="en" hidden>I live frugally in pursuit of financial independence and early retirement, the twin aims of the FIRE movement (<i>Financial Independence, Retire Early</i>). What draws me most to this path is the freedom to choose how I spend my time.</p>
+          </div>
+          <div class="tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5.5 20v-8.5L12 6l6.5 5.5V20M10 20v-5h4v5"/></svg>
+            <h3 data-en="Body and nature">Corpo e natureza</h3>
+            <p class="bio" lang="pt-BR">Corro todos os dias, pratico calistenia e sou adepto de uma dieta de restrição calórica (CR, do inglês <i lang="en">caloric restriction</i>). Em 2026, disputei a Copa do Mundo de Longevidade. Prefiro morar na zona rural. Gosto de passar tempo em contato com a natureza e de ler sobre filosofia e ciências.</p>
+            <p class="bio" lang="en" hidden>I run every day, practice calisthenics and follow a calorie-restricted diet (CR). In 2026, I competed in the Longevity World Cup. I prefer living in the countryside. I enjoy spending time in nature and reading about philosophy and science.</p>
+          </div>
         </div>
+      </div>
+      <div class="horizonte">
+        <svg id="horizonte" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
       </div>
     </section>
   </main>
@@ -1286,6 +1398,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   estreita.addEventListener('change',arrumaAnos);
   arrumaAnos();
 
+  // Fichas de problemas: abertas na tela larga; no celular, abrem e fecham ao toque.
+  const fichas=[...document.querySelectorAll('.problemas-topo .problem')];
+  const arrumaFichas=()=>fichas.forEach(ficha=>{
+    if(!estreita.matches)ficha.open=true;
+    ficha.firstElementChild.tabIndex=estreita.matches?0:-1;
+  });
+  estreita.addEventListener('change',arrumaFichas);
+  arrumaFichas();
+
   // Busca local nas referências, inclusive por palavras sem acentos.
   const finder = $('journal-search');
   const notice = document.querySelector('.journal-result');
@@ -1379,6 +1500,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   path(infinito,oval(1),'none',3.4);
 
+  // Céu do blog: estrelas espalhadas pela sequência R2, que usa o número plástico para não deixar buracos.
+  const ceu=document.querySelector('.ceu'), plastico=1.32471795724474602596;
+  for(let i=1;i<=120;i++){
+    const e=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    e.setAttribute('cx',(100*((.5+i/plastico)%1)).toFixed(2)+'%');
+    e.setAttribute('cy',(100*((.5+i/plastico**2)%1)).toFixed(2)+'%');
+    e.setAttribute('r',(.5+(i*i%7)/8).toFixed(2));
+    e.setAttribute('opacity',(.22+(i*5%9)/16).toFixed(2));
+    if(i%9===0){e.setAttribute('class','pisca');e.style.animationDelay=(-(i*7%50)/10)+'s'}
+    ceu.append(e);
+  }
+
+  // Um ponto de luz percorre a lemniscata sem parar.
+  const curva=t=>{const q=1+Math.sin(t)**2, a=120*Math.SQRT2; return (240+a*Math.cos(t)/q).toFixed(1)+' '+(166-a*Math.sin(t)*Math.cos(t)/q).toFixed(1)};
+  const rota='M'+Array.from({length:180},(_,i)=>curva(i*Math.PI/90)).join('L')+'Z';
+  const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  for(let i=parado?0:9;i>=0;i--){
+    const e=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    e.setAttribute('class','viajante');e.setAttribute('r',(5.6-.45*i).toFixed(2));e.setAttribute('opacity',(1-.1*i).toFixed(2));
+    if(parado){const [x,y]=curva(.7).split(' ');e.setAttribute('cx',x);e.setAttribute('cy',y)}
+    else{
+      const m=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+      for(const [k,v] of Object.entries({dur:'18s',repeatCount:'indefinite',path:rota,begin:(i*.075-18).toFixed(3)+'s'}))m.setAttribute(k,v);
+      e.append(m);
+    }
+    infinito.append(e);
+  }
+
   // Roseta em volta da foto: a mesma família de elipses do logotipo.
   if($('roseta'))for(let i=0;i<18;i++){
     const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
@@ -1386,21 +1535,69 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     $('roseta').append(e);
   }
 
-  // Uma paisagem gerada por curvas de nível.
-  const mountains=$('mountains');
+  // Horizonte: a serra em curvas de nível, a lavoura e uma casa na zona rural.
+  const cena=$('horizonte');
+  const enquadra=()=>cena.setAttribute('viewBox',estreita.matches?'500 0 580 430':'0 0 1440 430');
+  estreita.addEventListener('change',enquadra);
+  enquadra();
   const bump=(x,c,r)=>Math.exp(-(((x-c)/r)**2));
-  path(mountains,'M335 52a40 40 0 1 0 80 0a40 40 0 1 0 -80 0','var(--accent)',0,.14);
-  for(let n=0;n<=47;n++){
-    const f=n/47;
+  const peca=(nome,atributos,classe)=>{
+    const e=document.createElementNS('http://www.w3.org/2000/svg',nome);
+    for(const [k,v] of Object.entries(atributos))e.setAttribute(k,v);
+    if(classe)e.setAttribute('class',classe);
+    cena.append(e);return e;
+  };
+  for(let i=1;i<=46;i++)peca('circle',{cx:(1440*((.5+i/plastico)%1)).toFixed(0),cy:(8+190*((.5+i/plastico**2)%1)).toFixed(0),r:(.7+(i%4)*.22).toFixed(2)},'so-noite');
+  peca('circle',{cx:944,cy:112,r:96},'halo');
+  peca('circle',{cx:944,cy:112,r:56},'astro');
+  path(cena,'M742 74q7-7 13 0q6-7 13 0M786 96q5-5 10 0q5-5 10 0M716 104q4-4 8 0q4-4 8 0','none',1.3,.6);
+  const chao=x=>320+9*Math.sin(x/230+.6)+5*Math.sin(x/97);
+  for(let n=0;n<44;n++){
+    const f=n/43;
     let d='';
-    for(let x=1;x<500;x+=2){
-      const envelope=Math.sin(x/500*Math.PI)**.68;
-      const h=90*bump(x,166+223*f,62+35*f)+40*bump(x,84+f*141,72)+55*bump(x,300-247*f,112)+9*Math.cos(.07*x+10*f)+4*Math.sin(x*.126-19*f);
-      const y=166+34*f-envelope*(16+h)*(1-f**1.32);
-      d+=(x===1?'M':'L')+x+' '+y.toFixed(2);
+    for(let x=-6;x<=1446;x+=6){
+      const h=172*bump(x,540+170*f,112+58*f)+88*bump(x,392+130*f,104)+96*bump(x,770-150*f,160)+60*bump(x,1150-130*f,180)+52*bump(x,1376-70*f,130)+56*bump(x,96+90*f,170)+7*Math.cos(.036*x+10*f)+4*Math.sin(.066*x-19*f);
+      d+=(x<0?'M':'L')+x+' '+(262+(chao(x)-262)*f-(12+h)*(1-f**1.35)).toFixed(1);
     }
-    path(mountains,d+'L500 207H1Z','var(--bg)',1.1);
+    path(cena,d+'V440H-6Z','var(--bg)',0);
+    path(cena,d,'none',1.05,.95-.25*f);
   }
+  // Lavoura em duas glebas, separadas pela estrada de terra que leva à casa.
+  const margem=(a,b)=>Array.from({length:25},(_,j)=>{const u=j/24;return (884+a*u**1.5+b*Math.sin(u*Math.PI)).toFixed(1)+' '+(328+112*u).toFixed(1)}).join('L');
+  const esquerda=margem(-170,-40), direita=margem(46,-34);
+  const recorte=(id,d)=>{const c=peca('clipPath',{id});path(c,d,'#000',0)};
+  recorte('gleba-a','M-6 300H884L'+esquerda+'L-6 440Z');
+  recorte('gleba-b','M1446 300H884L'+direita+'L1446 440Z');
+  const glebaA=peca('g',{'clip-path':'url(#gleba-a)'}), glebaB=peca('g',{'clip-path':'url(#gleba-b)'});
+  for(let k=-1000;k<=420;k+=17){
+    let d='';
+    for(let j=0;j<=22;j++){
+      const u=j/22, x=690+k*(1+3.4*u**1.45)+60*Math.sin(u*2.2), y=chao(x)+5+(436-chao(x)-5)*u**1.12;
+      d+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    path(glebaA,d,'none',.95,.42);
+  }
+  for(let r=0;r<=11;r++){
+    let d='';
+    for(let x=800;x<=1448;x+=8)d+=(x===800?'M':'L')+x+' '+(chao(x)+7+118*(r/11)**1.4+(2+6*r/11)*Math.sin(x/88)).toFixed(1);
+    path(glebaB,d,'none',.95,.42);
+  }
+  path(cena,'M'+esquerda,'none',1.3,.8);path(cena,'M'+direita,'none',1.3,.8);
+  // Casa, árvores e cerca.
+  const verde='var(--accent)', sitio=peca('g',{transform:'translate(884 330) scale(1.3) translate(-877 -330)'});
+  const alamo=(x,y,a,l)=>{path(sitio,'M'+x+' '+y+'v'+(-.2*a),'none',2);path(sitio,'M'+x+' '+(y-a)+'c'+l+' '+(.34*a)+' '+l+' '+(.74*a)+' 0 '+(.86*a)+'c'+(-l)+' '+(-.12*a)+' '+(-l)+' '+(-.52*a)+' 0 '+(-.86*a)+'Z',verde,0,.92)};
+  [[792,326,46,8],[776,327,54,9],[758,328,49,8.5],[741,328,57,9.5],[722,327,50,9]].forEach(a=>alamo(...a));
+  path(sitio,'M972 328v-22','none',3.2);
+  for(const [x,y,r] of [[972,286,24],[952,297,16],[992,296,17]])path(sitio,'M'+(x-r)+' '+y+'a'+r+' '+(r*.86)+' 0 1 0 '+(2*r)+' 0a'+r+' '+(r*.86)+' 0 1 0 '+(-2*r)+' 0',verde,0,.92);
+  path(sitio,'M838 330v-33h78v33Z','var(--paper)',1.6);
+  path(sitio,'M828 299l22-27h54l22 27Z',verde,1.6);
+  path(sitio,'M891 274v-13h8v13Z',verde,1.2);
+  path(sitio,'M870 330v-21h13v21Z',verde,1);
+  for(const x of [848,894])sitio.append(peca('path',{d:'M'+x+' 306h12v11h-12Z'},'janela'));
+  path(sitio,'M895 256c-7-8 6-13 0-22s7-13 1-23','none',1.5,.5);
+  let arame='',arame2='';
+  for(let x=1064;x<=1440;x+=34){const y=chao(x)+13;path(cena,'M'+x+' '+(y+4).toFixed(1)+'v-15','none',1.7,.85);arame+=(x===1064?'M':'L')+x+' '+(y-8).toFixed(1);arame2+=(x===1064?'M':'L')+x+' '+(y-2).toFixed(1)}
+  path(cena,arame,'none',.8,.7);path(cena,arame2,'none',.8,.7);
 })();
 
 </script>

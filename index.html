@@ -640,6 +640,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .circle:hover,.primary:hover{transform:translateY(-2px)}
 }
 
+#interesses .paisagem{display:grid;align-content:center;justify-items:center;gap:clamp(18px,2vw,28px)}
+#interesses .paisagem p{margin:0;max-width:23em;padding-inline:.3em;font:italic 440 clamp(1.45rem,2.08vw,1.94rem)/1.22 var(--serif);letter-spacing:-.018em;color:var(--accent);text-align:center;text-wrap:balance}
+@media(max-width:740px){#interesses .paisagem{gap:19px}#interesses .paisagem p{font-size:clamp(1.32rem,5.2vw,1.65rem)}}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -923,11 +926,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div>
           <div class="eyebrow line" data-en="Interests">Interesses</div>
           <h2 data-en="Beyond geometry">Além da geometria</h2>
-          <p class="bio" lang="pt-BR">Também me interesso por <strong>finanças quantitativas</strong> e pelos <strong>métodos matemáticos da física</strong>.</p>
-          <p class="bio" lang="en" hidden>My interests also include <strong>quantitative finance</strong> and <strong>mathematical methods in physics</strong>.</p>
-          <p data-en="I’m curious about artificial intelligence and biohacking. In my spare time, I enjoy sports and spending time in nature.">Tenho curiosidade por inteligência artificial e biohacking. No tempo livre, gosto de praticar esportes e de estar em contato com a natureza.</p>
+          <p data-en="I invest in technology companies and have a very high tolerance for risk. I’m fascinated by how an idea sketched on a chalkboard can, years later, fit in the palm of my hand.">No mercado financeiro, sou um investidor de perfil muito arrojado, com foco em empresas de tecnologia. Fascina-me o caminho de uma ideia que nasce num quadro de giz e, anos depois, cabe na palma da mão.</p>
+          <p class="bio" lang="pt-BR">Tenho especial interesse em <strong>finanças quantitativas</strong> e nos <strong>métodos matemáticos da física</strong>. Também me atraem a inteligência artificial e o biohacking.</p>
+          <p class="bio" lang="en" hidden>I’m particularly interested in <strong>quantitative finance</strong> and <strong>mathematical methods in physics</strong>. I’m also drawn to artificial intelligence and biohacking.</p>
+          <p data-en="I live frugally. I enjoy reading about philosophy and science, playing sports and spending time in nature.">Levo uma vida frugal. Gosto de ler sobre filosofia e ciências, praticar esportes e passar tempo em contato com a natureza.</p>
         </div>
-        <svg id="mountains" viewBox="0 0 500 208" aria-hidden="true"></svg>
+        <div class="paisagem">
+          <svg id="mountains" viewBox="0 0 500 208" aria-hidden="true"></svg>
+          <p data-en="My idea of minimalism is to have few possessions and many questions.">Minha ideia de minimalismo é ter poucas coisas e muitas perguntas.</p>
+        </div>
       </div>
     </section>
   </main>

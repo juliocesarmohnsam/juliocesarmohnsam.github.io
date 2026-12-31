@@ -645,6 +645,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:740px){#interesses .paisagem{gap:19px}#interesses .paisagem p{font-size:clamp(1.32rem,5.2vw,1.65rem)}}
 .intro .contacts{flex-direction:column;align-items:flex-start}
 @media(min-width:1021px) and (max-width:1170px){footer .contacts{flex-direction:column;align-items:flex-start}}
+.trajetoria-militar{margin-top:30px;border-top:1px solid color-mix(in srgb,var(--accent) 26%,transparent);padding-top:23px}
+.trajetoria-militar h3{margin:0 0 15px;font:470 clamp(1.55rem,2.1vw,1.9rem)/1.15 var(--serif);letter-spacing:-.025em}
+.trajetoria-militar ul{margin:0;padding:0;list-style:none;display:grid;row-gap:10px}
+.trajetoria-militar li{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:baseline;font-size:1rem;color:var(--body)}
+.trajetoria-militar .periodo{font:500 14px/1.5 ui-monospace,'Liberation Mono',monospace;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:360px){.trajetoria-militar li{grid-template-columns:1fr;gap:3px}}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -786,7 +792,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mn>6</mn><msup><mrow><mo>(</mo><msup><mn>3</mn><msup><mn>3</mn><mi>n</mi></msup></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="0.45em"/><mi>n</mi><mo>≥</mo><mn>1</mn><mo>.</mo></math></div>
               <p data-en="Evaluate the limit.">Calcule o limite.</p>
               <div class="equation nested"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mroot><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mroot><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mroot><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><mroot><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></math></div>
-              <p class="enviada" data-en="I have submitted my solution to the journal. It will appear here after the deadline.">Enviei minha solução à revista. Ela aparece aqui quando o prazo terminar.</p>
+              <p class="enviada" data-en="I have submitted my solution to the journal.">Enviei minha solução à revista.</p>
+              <a class="btn primary read-solution" href="solucao-12618.html"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="Read my solution">Ler minha solução</span></a>
             </div>
           </details>
         </div>
@@ -857,6 +864,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h2 data-en="Education and teaching">Formação e ensino</h2>
           <p data-en="I have been a professor at IFSul since 2015. I have taught Linear Algebra and Calculus to Electrical and Chemical Engineering students and supervised student research projects on Napoleon’s theorem and fractional calculus. In 2017, I organized the regional mathematics olympiad of the Pelotas campus.">Sou professor do IFSul desde 2015. Já dei aulas de Álgebra Linear e Cálculo nas engenharias Elétrica e Química e orientei projetos de iniciação científica sobre o teorema de Napoleão e o cálculo fracionário. Em 2017, organizei a Olimpíada Regional de Matemática do campus Pelotas.</p>
           <div class="links"><a class="link" href="https://busca-cv-lattes.cnpq.br/curriculo/0200352922203228" target="_blank" rel="noopener"><span data-en="Full CV on Lattes">Currículo completo no Lattes</span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
+          <div class="trajetoria-militar">
+            <h3 data-en="Military service">Trajetória militar</h3>
+            <ul>
+              <li><span class="periodo">1999–2014</span><span data-en="Sergeant in the Brazilian Army">Sargento do Exército Brasileiro</span></li>
+              <li><span class="periodo">2014–2015</span><span data-en="Officer in the Brazilian Navy">Oficial da Marinha do Brasil</span></li>
+            </ul>
+          </div>
         </div>
         <ol class="registro">
             <li><small>2022–</small><div><b data-en="PhD in Mathematics, UFRGS">Doutorado em Matemática, UFRGS</b><span data-en="Nearing completion. Advisor: Álvaro Krüger Ramos">Em conclusão. Orientador: Álvaro Krüger Ramos</span></div></li>

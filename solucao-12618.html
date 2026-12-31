@@ -310,6 +310,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .logo img{animation:giro-jcm 32s linear infinite paused;transform-origin:50% 50%}
   .logo:is(:hover,:focus-visible) img{animation-play-state:running}
 }
+.return{display:flex;flex-wrap:wrap;gap:12px 32px}
+.return svg{width:15px;height:15px}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -402,7 +404,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p lang="pt-BR" data-locale>Se usássemos apenas a recorrência, poderíamos concluir, por engano, que o limite é <i>w</i><sub>1</sub> = 29. Para essa sequência, a estimativa correspondente não tende a zero.</p><p lang="en" data-locale hidden>Relying on the recurrence alone could lead us to the incorrect value <i>w</i><sub>1</sub> = 29. For this sequence, the corresponding bound does not tend to zero.</p>
     <div class="steps"><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msub><mi>w</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>w</mi><mrow><mi>k</mi></mrow><mn>2</mn></msubsup></mrow></mfrac><mo>↛</mo><mn>0</mn><mo>.</mo></math></div></div>
     <p lang="pt-BR" data-locale>É o controle do erro de truncamento que justifica a escolha de <i>y</i><sub>1</sub> = 55/3.</p><p lang="en" data-locale hidden>The bound on the truncation error is what justifies the choice <i>y</i><sub>1</sub> = 55/3.</p>
-    <div class="return"><a class="link" href="./#problemas" data-en="Back to the problem notebook">Voltar ao caderno de problemas</a></div>
+    <div class="return"><a class="link" href="https://medium.com/@juliocesarmohnsam/a-resposta-errada-que-passa-no-teste-8356e98b6b19" target="_blank" rel="noopener noreferrer"><span data-en="Read on Medium (in Portuguese)">Ler no Medium, com comentários</span><svg aria-hidden="true"><use href="#out"/></svg></a><a class="link" href="./#problemas" data-en="Back to the problem notebook">Voltar ao caderno de problemas</a></div>
   </article>
 </main>
   <footer class="wrap">

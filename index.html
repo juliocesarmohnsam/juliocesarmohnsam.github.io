@@ -101,6 +101,15 @@ h3{font:470 clamp(25px,2.1vw,32px)/1.19 var(--serif);margin:24px 0 21px;letter-s
 #pages{max-width:480px}
 #mountains{max-width:550px;justify-self:center}
 .problem-intro{align-self:start}
+.notebook{min-width:0}
+.journal>summary small{color:var(--accent);font-weight:600}
+.journal .byline{font-size:15px;line-height:1.5;color:var(--muted);margin-bottom:18px}
+.journal .byline span{color:var(--text);font-weight:550}
+.journal .statement p:not(.byline){margin:0}
+.equation{overflow-x:auto;overflow-y:hidden;margin:0 0 5px;padding:8px 0 12px;font-size:1.3rem;color:var(--text)}
+.equation math{width:max-content;margin:auto;font-family:math,'Cambria Math','STIX Two Math',serif}
+@media(min-width:741px) and (max-width:950px){.equation.nested{font-size:1.07rem}}
+@media(max-width:450px){.equation.nested{font-size:clamp(.93rem,4.5vw,1.15rem)}.journal>summary{gap:10px}}
 .notebook{border-bottom:1px solid color-mix(in srgb,var(--accent) 27%,transparent);align-self:start}
 .problem{border-top:1px solid color-mix(in srgb,var(--accent) 27%,transparent);padding:0 4px}
 summary{display:flex;align-items:center;gap:18px;list-style:none;cursor:pointer}
@@ -117,7 +126,16 @@ details p{margin:0 0 14px}
 details details p{font-size:16px;margin-top:7px}
 .problem[open]{padding-bottom:18px}
 footer{display:flex;align-items:center;justify-content:space-between;padding:30px 0;font-size:14px;color:var(--muted)}
-footer svg{transform:rotate(180deg)}
+footer a[href="#inicio"] svg{transform:rotate(180deg)}
+footer{flex-wrap:wrap;gap:12px}
+.link.contact{gap:9px;font-weight:500;max-width:100%;min-height:32px;overflow-wrap:anywhere}
+.intro .contact{display:flex;width:fit-content;margin-top:14px;font-size:1rem}
+.intro .contact svg{width:19px;height:19px;stroke-width:1.7}
+.intro .contact + .actions{margin-top:24px}
+@media(max-width:740px){
+  footer .link.contact{order:-1;flex-basis:100%;font-size:15px}
+  .intro .contact + .actions{margin-top:18px}
+}
 @media(max-width:1100px){
   .wrap{width:88%}
   .intro p{font-size:16px}
@@ -386,6 +404,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.4"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
     <symbol id="file" viewBox="0 0 24 24"><path d="M13 2H5v20h14V8l-6-6v6h6M9 13h6M9 17h6"/></symbol>
@@ -426,6 +445,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h1>Julio Cesar<br><i>Mohnsam</i></h1>
           <p lang="pt-BR" class="bio">Sou professor de Matemática no <strong>IFSul</strong>, em Pelotas, e estou concluindo o doutorado em Matemática Pura na <strong>UFRGS</strong>, na área de Geometria Diferencial.</p>
           <p lang="en" class="bio" hidden>I teach mathematics at <strong>IFSul</strong> in Pelotas, Brazil. I’m completing my PhD in Pure Mathematics at <strong>UFRGS</strong>, specializing in differential geometry.</p>
+          <a class="link contact" href="mailto:julio.mohnsam@ufrgs.br" aria-label="Enviar e-mail para julio.mohnsam@ufrgs.br" data-label="Send email to julio.mohnsam@ufrgs.br"><svg aria-hidden="true"><use href="#mail"/></svg><span>julio.mohnsam@ufrgs.br</span></a>
           <div class="actions">
             <a class="btn primary" href="#pesquisa"><span data-en="My research">Minha pesquisa</span><svg><use href="#down"/></svg></a>
             <a class="btn" href="#livros"><svg><use href="#book"/></svg><span data-en="My books">Meus livros</span></a>
@@ -480,10 +500,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="problem-intro">
           <div class="eyebrow line" data-en="Problems">Problemas</div>
           <h2 data-en="My problem notebook">Caderno de problemas</h2>
-          <p class="bio" lang="pt-BR">Gosto de resolver problemas de revistas de matemática. Uma das minhas favoritas é a <i lang="en">The American Mathematical Monthly</i>. Deixo aqui três exercícios para você experimentar. Se travar, abra uma dica antes de ler a solução.</p>
-          <p class="bio" lang="en" hidden>I enjoy solving problems from mathematics journals, especially <i>The American Mathematical Monthly</i>. Here are three exercises to try on this page. If you get stuck, open a hint before reading the solution.</p>
+          <p class="bio" lang="pt-BR">Gosto de resolver problemas de revistas de matemática. Uma das minhas favoritas é a <i lang="en">The American Mathematical Monthly</i>. No problema 12618, até que ponto as raízes cúbicas compensam o crescimento dos termos? Depois dele, você encontra três exercícios com dicas e soluções.</p>
+          <p class="bio" lang="en" hidden>I enjoy solving problems from mathematics journals, especially <i>The American Mathematical Monthly</i>. In Problem 12618, how far do the cube roots offset the growth of the terms? Three exercises with hints and solutions follow.</p>
         </div>
         <div class="notebook">
+          <details class="problem journal" id="problema-12618" open>
+            <summary><small>12618</small><span data-en="Nested cube roots">Raízes cúbicas aninhadas</span></summary>
+            <div class="statement">
+              <p class="byline"><span data-en="Proposed by Wanlong Han">Proposto por Wanlong Han</span><br><i lang="en">The American Mathematical Monthly</i></p>
+              <p data-en="Consider the sequence">Considere a sequência</p>
+              <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mn>6</mn><msup><mrow><mo>(</mo><msup><mn>3</mn><msup><mn>3</mn><mi>n</mi></msup></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="0.45em"/><mi>n</mi><mo>≥</mo><mn>1</mn><mo>.</mo></math></div>
+              <p data-en="Evaluate the limit.">Calcule o limite.</p>
+              <div class="equation nested"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><munder><mo movablelimits="false">lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mroot><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mroot><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mroot><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><mroot><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></mrow><mn>3</mn></mroot></math></div>
+            </div>
+          </details>
           <details class="problem">
             <summary><small>01</small><span data-en="A triangle on a sphere">Um triângulo na esfera</span></summary>
             <p data-en="Can a triangle have three right angles? On a sphere, draw each side along the shorter arc of a great circle.">Um triângulo pode ter três ângulos retos? Considere uma esfera e trace cada lado pelo menor arco de um círculo máximo.</p>
@@ -536,6 +566,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </main>
   <footer class="wrap">
     <span>© Julio Cesar Mohnsam</span>
+    <a class="link contact" href="mailto:julio.mohnsam@ufrgs.br" aria-label="Enviar e-mail para julio.mohnsam@ufrgs.br" data-label="Send email to julio.mohnsam@ufrgs.br"><svg aria-hidden="true"><use href="#mail"/></svg><span>julio.mohnsam@ufrgs.br</span></a>
     <a class="link" href="#inicio"><span data-en="Back to top">Voltar ao início</span><svg><use href="#down"/></svg></a>
   </footer>
 <script>

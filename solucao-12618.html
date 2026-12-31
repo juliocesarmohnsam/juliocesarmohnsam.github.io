@@ -304,6 +304,12 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 */
+
+@keyframes giro-jcm{to{transform:rotate(360deg)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .logo img{animation:giro-jcm 32s linear infinite paused;transform-origin:50% 50%}
+  .logo:is(:hover,:focus-visible) img{animation-play-state:running}
+}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>

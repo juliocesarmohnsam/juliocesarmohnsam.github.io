@@ -700,7 +700,8 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:b
 @media screen and (min-width:741px){
   .split.problemas-topo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:clamp(20px,2.3vw,34px) clamp(24px,3vw,46px)}
   .problemas-topo .notebook{display:contents}
-  .problemas-topo .problem-intro{align-self:center;padding:0 clamp(0px,1.6vw,26px) 10px 0}
+  .problemas-topo .problem-intro .bio{max-width:76ch}
+  .problemas-topo .problem-intro{grid-column:1/-1;align-self:center;padding:0 clamp(0px,1.6vw,26px) 10px 0}
   .problemas-topo .problem+.problem{margin-top:0}
   .problemas-topo .problem,.problemas-topo .problem[open]{padding:clamp(22px,2vw,30px) clamp(22px,2.2vw,34px) 98px}
   .problemas-topo .problem>summary{flex-direction:column;align-items:flex-start;gap:12px;padding:0 0 10px;pointer-events:none}
@@ -770,6 +771,7 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:b
   }
 }
 @media print{.noite{background:none;color:#121212}.problemas-topo .problem{box-shadow:none;break-inside:avoid}}
+#problema-2202 math+math{margin-top:12px}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -902,11 +904,20 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:b
         <div class="problem-intro">
           <div class="eyebrow line" data-en="Problems">Problemas</div>
           <h2 data-en="My problem notebook">Caderno de problemas</h2>
-          <p class="bio" lang="pt-BR">Gosto de resolver problemas de revistas de matemática. Uma das minhas favoritas é a <i lang="en">The American Mathematical Monthly</i>. Reuni aqui três desafios. Por que o sinal de um determinante, no <i lang="en">Arhimede Mathematical Journal</i>, depende só da ordem da matriz? Como uma integral dupla da <i lang="es">La Gaceta de la RSME</i> leva à função zeta de Riemann? E até que ponto as raízes cúbicas do problema 12618 do <i lang="en">Monthly</i> compensam o crescimento dos termos?</p>
-          <p class="bio" lang="en" hidden>I enjoy solving problems from mathematics journals, especially <i>The American Mathematical Monthly</i>. Here are three questions. Why does the sign of a determinant, in the <i>Arhimede Mathematical Journal</i>, depend only on the size of the matrix? How does a double integral from <i lang="es">La Gaceta de la RSME</i> lead to the Riemann zeta function? And how far do the cube roots in <i>Monthly</i> Problem 12618 offset the growth of the terms?</p>
+          <p class="bio" lang="pt-BR">Gosto de resolver problemas de revistas de matemática. Uma das minhas favoritas é a <i lang="en">The American Mathematical Monthly</i>. Reuni aqui quatro desafios. Como calcular duas integrais com uma só volta no círculo? O que o sinal de um determinante revela sobre a ordem de uma matriz? Como uma integral dupla leva à função zeta de Riemann? E até que ponto as raízes cúbicas do problema 12618 do <i lang="en">Monthly</i> compensam o crescimento dos termos?</p>
+          <p class="bio" lang="en" hidden>I enjoy solving problems from mathematics journals, especially <i>The American Mathematical Monthly</i>. Here are four questions. How can one trip around the unit circle give the values of two integrals? What does the sign of a determinant tell us about the size of a matrix? How does a double integral lead to the Riemann zeta function? And how far do the cube roots in <i>Monthly</i> Problem 12618 offset the growth of the terms?</p>
           <div class="links"><a class="link" href="revistas.html"><span data-en="Journals with problems to solve">Revistas com problemas para resolver</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </div>
         <div class="notebook">
+          <details class="problem journal" id="problema-2202" open>
+            <summary><small>2202</small><span data-en="Two integrals and a trip around the unit circle">Duas integrais e uma volta no círculo</span></summary>
+            <div class="statement">
+              <p class="byline"><span data-en="Proposed by Joseph Santmyer">Proposto por Joseph Santmyer</span><br><i lang="en">Mathematics Magazine</i></p>
+              <p class="bio" data-en="Evaluate the two integrals.">Calcule as duas integrais.</p>
+              <div class="equation nested"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi mathvariant="normal">cos</mi><mi>t</mi><mo>)</mo></mrow><mspace width="0.18em"/><mi mathvariant="normal">cosh</mi><mrow><mo>(</mo><mi mathvariant="normal">sin</mi><mi>t</mi><mo>)</mo></mrow><mspace width="0.18em"/><mi>d</mi><mi>t</mi></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mi mathvariant="normal">cos</mi><mi>t</mi><mo>)</mo></mrow><mspace width="0.18em"/><mi mathvariant="normal">cosh</mi><mrow><mo>(</mo><mi mathvariant="normal">sin</mi><mi>t</mi><mo>)</mo></mrow><mspace width="0.18em"/><mi>d</mi><mi>t</mi></math></div>
+              <a class="btn primary read-solution" href="solucao-2202.html" aria-label="Ler minha solução do problema 2202" data-label="Read my solution to Problem 2202"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="Read my solution">Ler minha solução</span></a>
+            </div>
+          </details>
           <details class="problem journal" id="problema-a158" open>
             <summary><small>A-158</small><span data-en="The sign of a determinant">O sinal de um determinante</span></summary>
             <div class="statement">

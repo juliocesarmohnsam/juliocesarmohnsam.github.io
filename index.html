@@ -651,6 +651,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .trajetoria-militar li{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:baseline;font-size:1rem;color:var(--body)}
 .trajetoria-militar .periodo{font:500 14px/1.5 ui-monospace,'Liberation Mono',monospace;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
 @media(max-width:360px){.trajetoria-militar li{grid-template-columns:1fr;gap:3px}}
+
+@keyframes giro-jcm{to{transform:rotate(360deg)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .logo img{animation:giro-jcm 32s linear infinite paused;transform-origin:50% 50%}
+  .logo:is(:hover,:focus-visible) img{animation-play-state:running}
+}
+
+.to-gallery{display:flex;justify-content:center;margin-top:16px}
+.to-gallery .link{gap:7px;font-size:.94rem}
+.to-gallery svg,.artigos .pdf svg{height:16px;width:16px}
+.artigos .pdf{color:var(--accent);display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap;font-size:.85rem;margin-left:.35em}
+.artigos .issue{color:var(--muted);font-size:15px;line-height:1.5}
+.artigos .issue:hover,.artigos .pdf:hover,.to-gallery a:hover{text-decoration:underline;text-underline-offset:.23em}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -730,6 +743,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <span class="figure-info" aria-live="polite" aria-atomic="true"><span id="figure-number">FIG. 01</span><span id="figure-name">Nó de trevo</span></span>
             <button id="next" class="circle" aria-label="Próxima figura" data-label="Next figure"><svg><use href="#arrow"/></svg></button>
           </figcaption>
+          <div class="to-gallery"><a class="link" href="galeria.html"><span data-en="Explore the 3D gallery">Explorar a galeria 3D</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figure>
       </div>
     </section>
@@ -744,6 +758,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <a class="link" href="https://openalex.org/authors/A5139856091" target="_blank" rel="noopener">OpenAlex<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <ul class="registro artigos">
+            <li><small>2023</small><div><b lang="pt-BR">A desigualdade de Sedrakyan <a class="pdf" href="https://drive.google.com/file/d/1BtSKq7yRDwJ5OF_4l3uoja_qH_9eBVMm/view?usp=sharing" target="_blank" rel="noopener" aria-label="Abrir A desigualdade de Sedrakyan em PDF" data-label="Read A desigualdade de Sedrakyan in PDF">PDF<svg aria-hidden="true"><use href="#out"/></svg></a></b><a class="issue" href="https://revistarcmat.blogspot.com/2023/02/rcmat-n-6-fevereiro-de-2023.html" target="_blank" rel="noopener" data-en="Revista do Clube de Matemáticos, no. 6, February 2023">Revista do Clube de Matemáticos, nº 6, fevereiro de 2023</a></div></li>
             <li><small>2020</small><div><b lang="pt-BR">O teorema de Napoleão: história e demonstrações</b><span data-en="With N. Lemons. Revista do Clube de Matemáticos, vol. 4, pp. 65–70">Com N. Lemons. Revista do Clube de Matemáticos, vol. 4, p. 65–70</span></div></li>
             <li><small>2018</small><div><b lang="en">A deduction of the sine and cosine series using the Laplace transform</b><span data-en="With R. Nunes. International Journal of Mathematical Education">Com R. Nunes. International Journal of Mathematical Education</span></div></li>
           </ul>
@@ -946,8 +961,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <p data-en="I invest in technology companies and have a very high tolerance for risk. I’m fascinated by how an idea sketched on a chalkboard can, years later, fit in the palm of my hand.">No mercado financeiro, sou um investidor de perfil muito arrojado, com foco em empresas de tecnologia. Fascina-me o caminho de uma ideia que nasce num quadro de giz e, anos depois, cabe na palma da mão.</p>
           <p class="bio" lang="pt-BR">Tenho especial interesse em <strong>finanças quantitativas</strong> e nos <strong>métodos matemáticos da física</strong>. Também me atraem a inteligência artificial e o biohacking.</p>
           <p class="bio" lang="en" hidden>I’m particularly interested in <strong>quantitative finance</strong> and <strong>mathematical methods in physics</strong>. I’m also drawn to artificial intelligence and biohacking.</p>
-          <p class="bio" lang="pt-BR">Levo uma vida frugal. Corro todos os dias, pratico calistenia e sou adepto de uma dieta de restrição calórica (CR, do inglês <i lang="en">caloric restriction</i>). Gosto de passar tempo em contato com a natureza e de ler sobre filosofia e ciências.</p>
-          <p class="bio" lang="en" hidden>I live frugally. I run every day, practice calisthenics and follow a calorie-restricted diet (CR). I enjoy spending time in nature and reading about philosophy and science.</p>
+          <p class="bio" lang="pt-BR">Levo uma vida frugal em busca da independência financeira e da aposentadoria antecipada, os dois objetivos do movimento FIRE (<i lang="en">Financial Independence, Retire Early</i>). O que mais me atrai nesse caminho é a liberdade de escolher a que dedicar meu tempo.</p>
+          <p class="bio" lang="pt-BR">Corro todos os dias, pratico calistenia e sou adepto de uma dieta de restrição calórica (CR, do inglês <i lang="en">caloric restriction</i>). Gosto de passar tempo em contato com a natureza e de ler sobre filosofia e ciências.</p>
+          <p class="bio" lang="en" hidden>I live frugally in pursuit of financial independence and early retirement, the twin aims of the FIRE movement (<i>Financial Independence, Retire Early</i>). What draws me most to this path is the freedom to choose how I spend my time.</p>
+          <p class="bio" lang="en" hidden>I run every day, practice calisthenics and follow a calorie-restricted diet (CR). I enjoy spending time in nature and reading about philosophy and science.</p>
         </div>
         <div class="paisagem">
           <svg id="mountains" viewBox="0 0 500 208" aria-hidden="true"></svg>

@@ -664,6 +664,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .artigos .pdf{color:var(--accent);display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap;font-size:.85rem;margin-left:.35em}
 .artigos .issue{color:var(--muted);font-size:15px;line-height:1.5}
 .artigos .issue:hover,.artigos .pdf:hover,.to-gallery a:hover{text-decoration:underline;text-underline-offset:.23em}
+
+.read-542{display:flex;gap:8px 21px;align-items:baseline;flex-wrap:wrap}
+.read-542 .link{display:inline-flex;font-size:.91rem;margin:6px 0 8px}
+.read-542 .link:hover{text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:450px){.equation.double-integral{font-size:clamp(.95rem,4.55vw,1.2rem)}}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -795,10 +800,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="problem-intro">
           <div class="eyebrow line" data-en="Problems">Problemas</div>
           <h2 data-en="My problem notebook">Caderno de problemas</h2>
-          <p class="bio" lang="pt-BR">Gosto de resolver problemas de revistas de matemática. Uma das minhas favoritas é a <i lang="en">The American Mathematical Monthly</i>. No problema 12618, até que ponto as raízes cúbicas compensam o crescimento dos termos?</p>
-          <p class="bio" lang="en" hidden>I enjoy solving problems from mathematics journals, especially <i>The American Mathematical Monthly</i>. In Problem 12618, how far do the cube roots offset the growth of the terms?</p>
+          <p class="bio" lang="pt-BR">Gosto de resolver problemas de revistas de matemática. Uma das minhas favoritas é a <i lang="en">The American Mathematical Monthly</i>. Reuni aqui dois desafios. Como uma integral dupla da <i lang="es">La Gaceta de la RSME</i> leva à função zeta de Riemann? E até que ponto as raízes cúbicas do problema 12618 do <i lang="en">Monthly</i> compensam o crescimento dos termos?</p>
+          <p class="bio" lang="en" hidden>I enjoy solving problems from mathematics journals, especially <i>The American Mathematical Monthly</i>. Here are two questions. How does a double integral from <i lang="es">La Gaceta de la RSME</i> lead to the Riemann zeta function? And how far do the cube roots in <i>Monthly</i> Problem 12618 offset the growth of the terms?</p>
         </div>
         <div class="notebook">
+          <details class="problem journal" id="problema-542" open>
+            <summary><small>542</small><span data-en="A double integral and the zeta function">Uma integral dupla e a função zeta</span></summary>
+            <div class="statement">
+              <p class="byline"><span data-en="Proposed by Shivam Sharma">Proposto por Shivam Sharma</span><br><i lang="es">La Gaceta de la RSME</i>, <span data-en="vol. 29 (2026), no. 2">vol. 29 (2026), nº 2</span></p>
+              <p data-en="Evaluate the double integral.">Calcule a integral dupla.</p>
+              <div class="equation double-integral"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><mrow><msup><mi mathvariant="normal">log</mi><mn>2</mn></msup><mi>x</mi></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>x</mi><mi>y</mi></mrow><mo>)</mo></mrow></mrow></mfrac><mrow><mspace width="0.18em"/><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mrow><mspace width="0.18em"/><mi mathvariant="normal">d</mi><mi>y</mi></mrow></mrow><mo>.</mo></math></div>
+              <div class="read-542">
+                <a class="btn primary read-solution" href="solucao-542.html" aria-label="Ler minha solução do problema 542" data-label="Read my solution to Problem 542"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="Read my solution">Ler minha solução</span></a>
+                <a class="link" href="solucao-542.html?lang=es" lang="es" hreflang="es">Versión en español</a>
+              </div>
+            </div>
+          </details>
           <details class="problem journal" id="problema-12618" open>
             <summary><small>12618</small><span data-en="Nested cube roots">Raízes cúbicas aninhadas</span></summary>
             <div class="statement">
@@ -958,13 +975,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div>
           <div class="eyebrow line" data-en="Interests">Interesses</div>
           <h2 data-en="Beyond geometry">Além da geometria</h2>
-          <p data-en="I invest in technology companies and have a very high tolerance for risk. I’m fascinated by how an idea sketched on a chalkboard can, years later, fit in the palm of my hand.">No mercado financeiro, sou um investidor de perfil muito arrojado, com foco em empresas de tecnologia. Fascina-me o caminho de uma ideia que nasce num quadro de giz e, anos depois, cabe na palma da mão.</p>
+          <p data-en="I invest in technology companies and have a very high tolerance for risk. I’m fascinated by how an idea sketched on a chalkboard can, years later, fit in the palm of my hand. I also plan to invest in agriculture.">No mercado financeiro, sou um investidor de perfil muito arrojado, com foco em empresas de tecnologia. Fascina-me o caminho de uma ideia que nasce num quadro de giz e, anos depois, cabe na palma da mão. Também vou investir na agricultura.</p>
           <p class="bio" lang="pt-BR">Tenho especial interesse em <strong>finanças quantitativas</strong> e nos <strong>métodos matemáticos da física</strong>. Também me atraem a inteligência artificial e o biohacking.</p>
           <p class="bio" lang="en" hidden>I’m particularly interested in <strong>quantitative finance</strong> and <strong>mathematical methods in physics</strong>. I’m also drawn to artificial intelligence and biohacking.</p>
           <p class="bio" lang="pt-BR">Levo uma vida frugal em busca da independência financeira e da aposentadoria antecipada, os dois objetivos do movimento FIRE (<i lang="en">Financial Independence, Retire Early</i>). O que mais me atrai nesse caminho é a liberdade de escolher a que dedicar meu tempo.</p>
-          <p class="bio" lang="pt-BR">Corro todos os dias, pratico calistenia e sou adepto de uma dieta de restrição calórica (CR, do inglês <i lang="en">caloric restriction</i>). Gosto de passar tempo em contato com a natureza e de ler sobre filosofia e ciências.</p>
+          <p class="bio" lang="pt-BR">Corro todos os dias, pratico calistenia e sou adepto de uma dieta de restrição calórica (CR, do inglês <i lang="en">caloric restriction</i>). Em 2026, disputei a Copa do Mundo de Longevidade. Gosto de passar tempo em contato com a natureza e de ler sobre filosofia e ciências.</p>
           <p class="bio" lang="en" hidden>I live frugally in pursuit of financial independence and early retirement, the twin aims of the FIRE movement (<i>Financial Independence, Retire Early</i>). What draws me most to this path is the freedom to choose how I spend my time.</p>
-          <p class="bio" lang="en" hidden>I run every day, practice calisthenics and follow a calorie-restricted diet (CR). I enjoy spending time in nature and reading about philosophy and science.</p>
+          <p class="bio" lang="en" hidden>I run every day, practice calisthenics and follow a calorie-restricted diet (CR). In 2026, I competed in the Longevity World Cup. I enjoy spending time in nature and reading about philosophy and science.</p>
         </div>
         <div class="paisagem">
           <svg id="mountains" viewBox="0 0 500 208" aria-hidden="true"></svg>

@@ -529,6 +529,117 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 */
+/* Apresentação e leitura em telas estreitas */
+@media screen{
+  .spread{padding-block:clamp(42px,4.35vw,72px)}
+  .intro h1{margin-block:28px 18px}
+  .intro .bio{font-size:clamp(1rem,1.24vw,1.125rem);line-height:1.58;text-wrap:pretty;width:100%}
+  .intro .actions{margin-top:24px}
+  .intro .contacts{margin-top:11px}
+  .intro .contact{min-height:31px}
+  .retrato{width:clamp(118px,10.45vw,156px)}
+  .retrato svg{stroke-width:.43}
+  .retrato img{box-shadow:0 0 0 3px var(--bg)}
+  .circle{width:42px;height:42px;background:var(--bg)}
+  .figure-info{min-width:186px}
+  .figure-info #figure-name{font-size:20px}
+  .split p,.livro p{text-wrap:pretty}
+  .paper{border-top:3px solid var(--accent);box-shadow:0 10px 28px -20px #142d2944}
+  .journal .statement p.enviada{font-size:15px;line-height:1.55;padding:11px 15px;border-left:2px solid var(--accent);background:var(--tint);color:var(--body)}
+  #interesses p+p{margin-top:12px}
+  #interesses strong{font-weight:600;color:var(--accent)}
+  .retrato,.intro,.dados,.split>*{min-width:0}
+}
+@media screen and (max-width:1000px){
+  .intro:has(.retrato){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"local local" "nome foto" "texto texto" "botoes botoes";column-gap:12px}
+  .intro:has(.retrato) .retrato{width:clamp(78px,10vw,108px)}
+  .intro:has(.retrato) h1{font-size:5.85vw;margin:23px 0 17px;line-height:1}
+  .intro .actions{gap:10px}
+  .intro .btn{font-size:14px;gap:8px;padding:0 14px;white-space:nowrap}
+  figcaption{gap:12px}
+  .figure-info{min-width:0}
+}
+@media screen and (max-width:740px){
+  .spread{padding-block:32px 40px;gap:30px}
+  .intro:has(.retrato) .retrato{width:clamp(78px,24vw,137px)}
+  .intro:has(.retrato) h1{font-size:clamp(38px,12.75vw,78px);margin:22px 0 16px}
+  .intro .actions{margin-top:17px}
+  .intro .actions .btn{flex:1 1 auto}
+  .intro .contacts{gap:0 20px}
+  figcaption{margin-top:15px}
+  .figure-info #figure-name{font-size:18px}
+  .circle{height:40px;width:40px}
+  .hero:before{mask-image:radial-gradient(ellipse 75% 32% at 50% 77%,black 15%,transparent 100%)}
+}
+@media screen and (max-width:370px),screen and (min-width:741px) and (max-width:818px){
+  .intro .btn{padding:0 9px;font-size:13px;gap:6px}
+  .intro .btn svg{width:16px;height:16px}
+  .intro .actions{gap:8px}
+  #figure-number:after{width:10px}
+  figcaption,.figure-info{gap:8px}
+}
+@media screen and (max-width:330px){.intro .btn svg{display:none}.intro .btn{padding:0 6px}}
+
+/* Acervo por ano */
+.revistas-topo{grid-template-columns:minmax(0,1fr) minmax(250px,32%);align-items:center;row-gap:16px}
+.revistas-topo p{margin-top:6px;font-size:16px;color:var(--body);text-wrap:pretty}
+.find-journal{position:relative;display:flex;align-items:center;min-width:0}
+.find-journal svg{position:absolute;left:15px;color:var(--accent);pointer-events:none;width:19px}
+.find-journal input{width:100%;border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:8px;background:var(--paper);color:var(--text);font:inherit;font-size:16px;line-height:1.5;padding:11px 12px 11px 43px}
+.find-journal input::placeholder{color:var(--muted);opacity:1}
+.find-journal input:focus-visible{outline-offset:2px}
+.journal-result{font-size:15px;color:var(--accent);margin:-8px 0 24px}
+.journal-result:empty{display:none}
+.ano .year-count{font:500 14px/1.4 DM,Arial,sans-serif;letter-spacing:0;color:var(--muted)}
+.ano>summary{gap:10px;align-items:baseline}
+.ano li{line-height:1.48}
+.ano .num{font-variant-numeric:tabular-nums}
+.anos [hidden],.ano[hidden]{display:none!important}
+@media(min-width:901px){.ano>summary .year-count{margin-left:auto}}
+@media(max-width:740px){
+  .revistas-topo{grid-template-columns:100%}
+  .journal-result{margin:0 0 14px}
+}
+@media print{.find-journal,.journal-result{display:none}}
+
+/* Trajetória acadêmica */
+#formacao .registro{position:relative;border:0;--anos:84px}
+#formacao .registro li{position:relative;border:0;padding:0 0 26px 25px;column-gap:16px}
+#formacao .registro li:last-child{padding-bottom:0}
+#formacao .registro li:before{position:absolute;content:"";left:0;top:6px;width:9px;height:9px;border:1.5px solid var(--accent);background:var(--tint);border-radius:50%;z-index:1}
+#formacao .registro li:first-child:before{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
+#formacao .registro li:not(:last-child):after{content:"";position:absolute;top:10px;bottom:-10px;left:4px;width:1px;background:color-mix(in srgb,var(--accent) 34%,transparent)}
+#formacao .registro span{margin-top:3px}
+#formacao .registro small{font-size:14px;letter-spacing:-.02em}
+@media(max-width:940px){
+  #formacao .registro li{grid-template-columns:1fr;gap:5px;padding:0 0 22px 24px}
+  #formacao .registro small{padding-top:1px}
+  #formacao .registro li:last-child{padding-bottom:0}
+}
+
+/* Capas e estante */
+@media screen and (min-width:741px){
+  .estante{--vao:clamp(24px,3.05vw,50px)}
+  .capa{display:flex;align-items:end;justify-content:center;padding:28px 0 0;margin-bottom:23px;isolation:isolate}
+  .capa:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--tint),color-mix(in srgb,var(--accent) 12%,var(--bg)));border-radius:12px 12px 0 0}
+  .capa img{width:min(65%,207px);box-shadow:0 9px 16px -8px #152c2960,3px 1px 6px -3px #142b2940}
+  .capa:after{right:0;background:color-mix(in srgb,var(--accent) 34%,transparent)}
+  .livro .texto{margin-top:10px}
+  .breve{border-top:1px solid var(--rule);padding-top:clamp(30px,3vw,50px)}
+}
+@media screen and (max-width:740px){
+  .livro:not(:last-child){border-bottom:1px solid var(--rule);padding-bottom:24px}
+  .estante{row-gap:24px}
+  .livro h3{font-size:23px}
+  .livro .link{min-height:32px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .capa img{transition:transform .22s ease}
+  .livro:hover .capa img{transform:translateY(-5px)}
+  .circle,.primary{transition:transform .2s ease,background-color .2s ease}
+  .circle:hover,.primary:hover{transform:translateY(-2px)}
+}
+
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -676,10 +787,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <div class="wrap revistas">
         <div class="revistas-topo">
-          <h3 data-en="Solutions in journals">Soluções em revistas</h3>
-          <p data-en="From 2017 to 2020, 23 of my solutions appeared in 15 journals and magazines.">De 2017 a 2020, foram 23 soluções em 15 revistas de matemática.</p>
+          <div>
+            <h3 data-en="Solutions in journals">Soluções em revistas</h3>
+            <p data-en="Between 2017 and 2020, 15 mathematics journals published 23 of my solutions.">Entre 2017 e 2020, publiquei 23 soluções em 15 revistas de matemática.</p>
+          </div>
+          <label class="find-journal" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="journal-search" type="search" autocomplete="off" spellcheck="false" placeholder="Revista, número ou ano" aria-controls="journal-years" aria-label="Buscar por revista, número ou ano" data-label="Search by journal, number or year">
+          </label>
         </div>
-        <div class="anos">
+        <p class="journal-result" role="status" aria-live="polite"></p>
+        <div class="anos" id="journal-years">
           <details class="ano" open>
             <summary>2020</summary>
             <ul>
@@ -804,8 +922,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="wrap split">
         <div>
           <div class="eyebrow line" data-en="Interests">Interesses</div>
-          <h2 data-en="Beyond mathematics">Além da matemática</h2>
-          <p data-en="I enjoy sports and spending time in nature. I’m also curious about biohacking and artificial intelligence.">Gosto de praticar esportes e de passar tempo em contato com a natureza. Também me interesso por biohacking e inteligência artificial.</p>
+          <h2 data-en="Beyond geometry">Além da geometria</h2>
+          <p class="bio" lang="pt-BR">Também me interesso por <strong>finanças quantitativas</strong> e pelos <strong>métodos matemáticos da física</strong>.</p>
+          <p class="bio" lang="en" hidden>My interests also include <strong>quantitative finance</strong> and <strong>mathematical methods in physics</strong>.</p>
+          <p data-en="I’m curious about artificial intelligence and biohacking. In my spare time, I enjoy sports and spending time in nature.">Tenho curiosidade por inteligência artificial e biohacking. No tempo livre, gosto de praticar esportes e de estar em contato com a natureza.</p>
         </div>
         <svg id="mountains" viewBox="0 0 500 208" aria-hidden="true"></svg>
       </div>
@@ -1066,6 +1186,51 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   });
   estreita.addEventListener('change',arrumaAnos);
   arrumaAnos();
+
+  // Busca local nas referências, inclusive por palavras sem acentos.
+  const finder = $('journal-search');
+  const notice = document.querySelector('.journal-result');
+  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f\u2060]/g,'').toLowerCase().trim();
+  const years = anos.map(block => {
+    const summary=block.querySelector('summary');
+    const year=summary.textContent.trim();
+    const counter=document.createElement('span');
+    counter.className='year-count';
+    summary.append(counter);
+    const entries=Array.from(block.querySelectorAll('li'));
+    return {block,year,counter,entries};
+  });
+  let previousYears=null;
+  function filterJournals() {
+    const en=root.lang==='en';
+    finder.placeholder=en?'Journal, number or year':'Revista, número ou ano';
+    const q=normalize(finder.value);
+    const terms=q.split(/\s+/).filter(Boolean);
+    if (q && !previousYears) previousYears=years.map(v=>v.block.open);
+    let total=0;
+    years.forEach(({block,year,counter,entries},i) => {
+      let hits=0;
+      entries.forEach(li=>{
+        const hay=normalize(year+' '+li.textContent);
+        const show=terms.every(word=>hay.includes(word));
+        li.hidden=!show;
+        if(show) hits++;
+      });
+      total+=hits;
+      block.hidden=hits===0;
+      if(q)block.open=hits>0;
+      else if(previousYears)block.open=!estreita.matches || previousYears[i];
+      const label=en?(hits===1?'solution':'solutions'):(hits===1?'solução':'soluções');
+      counter.textContent=hits+' '+label;
+    });
+    if(!q)previousYears=null;
+    notice.textContent=!q?'':!total?(en?'No matches. Try another journal, number or year.':'Nenhuma referência encontrada. Tente outra revista, número ou ano.'):en?(total===1?'1 result':total+' results'):(total===1?'1 resultado':total+' resultados');
+  }
+  finder.addEventListener('input',filterJournals);
+  document.addEventListener('language',filterJournals);
+  estreita.addEventListener('change',()=>{ previousYears=null;filterJournals() });
+  filterJournals();
+  finder.closest('label').hidden=false;
 
   // Páginas de um livro desenhadas com famílias de curvas de Bézier.
   function path(svg,d,fill='none',stroke=1,opacity=1) {

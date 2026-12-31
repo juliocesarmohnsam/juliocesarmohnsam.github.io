@@ -669,6 +669,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .read-542 .link{display:inline-flex;font-size:.91rem;margin:6px 0 8px}
 .read-542 .link:hover{text-decoration:underline;text-underline-offset:.22em}
 @media(max-width:450px){.equation.double-integral{font-size:clamp(.95rem,4.55vw,1.2rem)}}
+
+#docencia .split{border-top:1px solid color-mix(in srgb,var(--accent) 24%,transparent)}
+#docencia .paper h3{margin-top:0}
+#docencia strong{color:var(--accent)}
+#docencia .links a{overflow-wrap:anywhere}
+@media(min-width:1001px) and (max-width:1220px){
+  #nav{gap:clamp(13px,calc(5vw - 37px),24px);font-size:14px}
+  .prefs,#theme{gap:14px}
+}
+@media(max-width:1000px){#nav.open{max-height:calc(100dvh - var(--bar));overflow-y:auto}}
 </style>
   <script>try { document.documentElement.dataset.theme=localStorage.getItem('jcm-theme')||'light' } catch {}</script>
 </head>
@@ -694,6 +704,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <a href="#pesquisa" data-en="Research">Pesquisa</a>
         <a href="#problemas" data-en="Problems">Problemas</a>
         <a href="#formacao" data-en="Education">Formação</a>
+        <a href="#docencia" data-en="Teaching">Docência</a>
         <a href="#livros" data-en="Books">Livros</a>
         <a href="#blog">Blog</a>
         <a href="#interesses" data-en="Interests">Interesses</a>
@@ -893,8 +904,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="wrap split alto">
         <div>
           <div class="eyebrow line" data-en="Education">Formação</div>
-          <h2 data-en="Education and teaching">Formação e ensino</h2>
-          <p data-en="I have been a professor at IFSul since 2015. I have taught Linear Algebra and Calculus to Electrical and Chemical Engineering students and supervised student research projects on Napoleon’s theorem and fractional calculus. In 2017, I organized the regional mathematics olympiad of the Pelotas campus.">Sou professor do IFSul desde 2015. Já dei aulas de Álgebra Linear e Cálculo nas engenharias Elétrica e Química e orientei projetos de iniciação científica sobre o teorema de Napoleão e o cálculo fracionário. Em 2017, organizei a Olimpíada Regional de Matemática do campus Pelotas.</p>
+          <h2 data-en="Academic background">Formação acadêmica</h2>
+          <p data-en="My academic background spans mathematics and physics. I am currently pursuing a PhD in Pure Mathematics at UFRGS, specializing in differential geometry.">Minha formação reúne Matemática e Física. Atualmente, curso o doutorado em Matemática Pura na UFRGS, na área de Geometria Diferencial.</p>
           <div class="links"><a class="link" href="https://busca-cv-lattes.cnpq.br/curriculo/0200352922203228" target="_blank" rel="noopener"><span data-en="Full CV on Lattes">Currículo completo no Lattes</span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
           <div class="trajetoria-militar">
             <h3 data-en="Military service">Trajetória militar</h3>
@@ -911,6 +922,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <li><small>2008–2012</small><div><b data-en="Undergraduate degree in Physics, UFSM">Graduação em Física, UFSM</b></div></li>
             <li><small>2006–2009</small><div><b data-en="Undergraduate degree in Mathematics, UFPel">Graduação em Matemática, UFPel</b></div></li>
         </ol>
+      </div>
+    </section>
+    <section id="docencia" class="tint" aria-labelledby="titulo-docencia">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow line" data-en="Teaching">Docência</div>
+          <h2 id="titulo-docencia" data-en="Mathematics at IFSul">Matemática no IFSul</h2>
+          <p class="bio" lang="pt-BR">No momento, estou afastado das atividades docentes <strong>até o fim de março de 2027</strong> para concluir meu doutorado em Matemática Pura na UFRGS.</p>
+          <p class="bio" lang="en" hidden>I am currently on leave from teaching <strong>through the end of March 2027</strong> to complete my PhD in Pure Mathematics at UFRGS.</p>
+          <div class="links"><a class="link" href="mailto:juliomohnsam@ifsul.edu.br"><svg aria-hidden="true"><use href="#mail"/></svg><span>juliomohnsam@ifsul.edu.br</span></a></div>
+        </div>
+        <div class="paper">
+          <h3 data-en="Teaching and supervision">Ensino e orientação</h3>
+          <p data-en="I have been a professor at IFSul since 2015. I have taught Linear Algebra and Calculus to Electrical and Chemical Engineering students and supervised student research projects on Napoleon’s theorem and fractional calculus. In 2017, I organized the regional mathematics olympiad of the Pelotas campus.">Sou professor do IFSul desde 2015. Já dei aulas de Álgebra Linear e Cálculo nas engenharias Elétrica e Química e orientei projetos de iniciação científica sobre o teorema de Napoleão e o cálculo fracionário. Em 2017, organizei a Olimpíada Regional de Matemática do campus Pelotas.</p>
+        </div>
       </div>
     </section>
     <section id="livros">
